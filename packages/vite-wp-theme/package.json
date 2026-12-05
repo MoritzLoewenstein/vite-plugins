@@ -40,9 +40,6 @@
 		"url": "https://github.com/MoritzLoewenstein"
 	},
 	"license": "MIT",
-	"volta": {
-		"node": "22.23.3"
-	},
 	"peerDependencies": {
 		"vite": "^8.0.3"
 	},

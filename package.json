@@ -1,7 +1,16 @@
 {
 	"name": "vite-plugins",
 	"private": true,
-	"packageManager": "pnpm@12.26.0",
+	"engines": {
+		"node": "26.14.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.26.0",
+			"onFail": "download"
+		}
+	},
 	"scripts": {
 		"build": "pnpm -r build",
 		"check": "pnpm -r biome:ci && pnpm -r typecheck && pnpm -r test"

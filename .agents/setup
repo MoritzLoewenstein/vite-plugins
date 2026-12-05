@@ -2,5 +2,7 @@
 set -euo pipefail
 
 echo 'Installing Vite plugin workspace dependencies'
-package_manager=$(node -p 'require("./package.json").packageManager')
-time npx --yes --package="$package_manager" -- pnpm install --frozen-lockfile
+node_version=$(node -p 'require("./package.json").engines.node')
+package_manager=$(node -p 'const pm = require("./package.json").devEngines.packageManager; `${pm.name}@${pm.version}`')
+# Bootstrap outside npm's project checks: this project requires pnpm, not npm.
+time npx --prefix "$HOME" --yes --package="node@$node_version" --package="$package_manager" -- pnpm install --frozen-lockfile
