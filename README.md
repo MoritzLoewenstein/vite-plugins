@@ -17,4 +17,4 @@ pnpm check
 
 `pnpm build` builds the plugins in dependency order. The WordPress theme plugin uses the other three directly from the workspace, while packed packages retain ordinary semver dependencies. Shared development ranges are in the pnpm catalog; public peer dependency ranges remain in each package.
 
-CI does not publish. Before moving releases here, update each package's npm trusted publisher to point to this repository and its eventual publish workflow. Use pnpm to pack or publish so workspace and catalog references are converted to npm-compatible semver ranges.
+CI does not publish automatically. The [npm trusted-publishing workflow](docs/npm-publishing.md) validates the four metadata-only patches without publishing by default; actual publication requires a manual run on `main`, the `npm` environment, and each package's monorepo trusted-publisher configuration. These patches preserve the published distributions rather than rebuilding the upgraded workspace. For future workspace releases, use pnpm to pack so workspace and catalog references become npm-compatible semver ranges.
