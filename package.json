@@ -1,0 +1,9 @@
+{
+	"name": "vite-plugins",
+	"private": true,
+	"packageManager": "pnpm@12.26.0",
+	"scripts": {
+		"build": "pnpm -r build",
+		"check": "pnpm -r biome:ci && pnpm -r typecheck && pnpm -r test"
+	}
+}

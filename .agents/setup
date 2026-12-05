@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo 'Installing Vite plugin workspace dependencies'
+package_manager=$(node -p 'require("./package.json").packageManager')
+time npx --yes --package="$package_manager" -- pnpm install --frozen-lockfile

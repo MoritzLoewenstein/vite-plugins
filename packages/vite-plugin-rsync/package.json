@@ -4,7 +4,8 @@
 	"type": "module",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/MoritzLoewenstein/vite-plugin-rsync.git"
+		"url": "git+https://github.com/MoritzLoewenstein/vite-plugins.git",
+		"directory": "packages/vite-plugin-rsync"
 	},
 	"description": "",
 	"files": [
@@ -46,11 +47,11 @@
 		"vite": "^8.0.3"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.2",
-		"@types/node": "^22.20.5",
-		"tsdown": "^0.23.1",
-		"typescript": "^7.0.2",
-		"vite": "^8.3.5"
+		"@biomejs/biome": "catalog:",
+		"@types/node": "catalog:",
+		"tsdown": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
 	},
 	"dependencies": {
 		"@moritzloewenstein/rsync": "^1.0.6"

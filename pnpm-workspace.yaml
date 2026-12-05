@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+
+# Keep the lockfile a single YAML document for dependency-graph consumers.
+pmOnFail: ignore
+
+catalog:
+  '@biomejs/biome': ^2.6.2
+  '@types/node': ^22.20.5
+  tsdown: ^0.23.1
+  typescript: ^7.0.2
+  vite: ^8.3.5
+  vitest: ^5.0.5
