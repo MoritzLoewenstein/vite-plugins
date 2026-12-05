@@ -7,7 +7,7 @@ Four independently versioned npm packages in one pnpm workspace:
 - [`@moritzloewenstein/vite-wp-theme`](packages/vite-wp-theme)
 - [`@moritzloewenstein/vite-plugin-sass-glob-import`](packages/vite-plugin-sass-glob-import)
 
-Use the Node version in `.node-version` and pnpm version in `package.json`:
+Use the Node version in `package.json`'s `engines.node` and pnpm version in `devEngines.packageManager`:
 
 ```sh
 pnpm install --frozen-lockfile
