@@ -116,13 +116,13 @@ importers:
   packages/vite-wp-theme:
     dependencies:
       '@moritzloewenstein/vite-plugin-rsync':
-        specifier: workspace:^3.1.0
+        specifier: workspace:^3.1.1
         version: link:../vite-plugin-rsync
       '@moritzloewenstein/vite-plugin-sass-glob-import':
-        specifier: workspace:^8.0.1
+        specifier: workspace:^8.0.2
         version: link:../vite-plugin-sass-glob-import
       '@moritzloewenstein/vite-plugin-zip':
-        specifier: workspace:^3.0.0
+        specifier: workspace:^3.0.2
         version: link:../vite-plugin-zip
     devDependencies:
       '@biomejs/biome':

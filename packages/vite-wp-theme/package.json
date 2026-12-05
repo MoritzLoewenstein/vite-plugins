@@ -1,6 +1,6 @@
 {
 	"name": "@moritzloewenstein/vite-wp-theme",
-	"version": "3.2.5",
+	"version": "3.2.6",
 	"type": "module",
 	"description": "",
 	"repository": {
@@ -51,8 +51,8 @@
 		"vite": "catalog:"
 	},
 	"dependencies": {
-		"@moritzloewenstein/vite-plugin-rsync": "workspace:^3.1.0",
-		"@moritzloewenstein/vite-plugin-sass-glob-import": "workspace:^8.0.1",
-		"@moritzloewenstein/vite-plugin-zip": "workspace:^3.0.0"
+		"@moritzloewenstein/vite-plugin-rsync": "workspace:^3.1.1",
+		"@moritzloewenstein/vite-plugin-sass-glob-import": "workspace:^8.0.2",
+		"@moritzloewenstein/vite-plugin-zip": "workspace:^3.0.2"
 	}
 }

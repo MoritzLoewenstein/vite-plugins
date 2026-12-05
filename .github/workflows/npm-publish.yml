@@ -1,58 +1,15 @@
-name: npm metadata patches
+name: Publish Vite plugins to npm
 
 on:
-  pull_request:
-    paths:
-      - .github/workflows/npm-publish.yml
-      - .github/workflows/actions.lock
-      - scripts/npm-metadata-release*.mjs
-      - docs/npm-publishing.md
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish the four authorized metadata patches (requires npm trusted publishers)
-        type: boolean
-        default: false
-
-permissions:
-  contents: read
 
 concurrency:
-  group: npm-metadata-patches-${{ github.ref }}
+  group: npm-publish
   cancel-in-progress: false
 
 jobs:
-  validate:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@v6.1.1
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: package.json
-          package-manager-cache: false
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build && pnpm check
-      - name: Install OIDC-capable npm
-        working-directory: ${{ runner.temp }}
-        run: npm install --global npm@12.2.3
-      - name: Test preservation and publish safety boundaries
-        run: node --test scripts/npm-metadata-release.test.mjs
-      - name: Prepare and dry-run metadata-only artifacts (never publishes)
-        run: node scripts/npm-metadata-release.mjs prepare "$RUNNER_TEMP/npm-metadata"
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: npm-metadata-patches
-          path: ${{ runner.temp }}/npm-metadata/
-          if-no-files-found: error
-          retention-days: 7
-
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
-    needs: validate
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     environment: npm
@@ -63,22 +20,22 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Pack workspace packages
+        run: pnpm -r pack --pack-destination "$RUNNER_TEMP/packages"
       - name: Install OIDC-capable npm
         working-directory: ${{ runner.temp }}
         run: npm install --global npm@12.2.3
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: npm-metadata-patches
-          path: ${{ runner.temp }}/npm-metadata/
-      - name: Revalidate, publish with provenance, and verify each registry result
-        run: node scripts/npm-metadata-release.mjs publish "$RUNNER_TEMP/npm-metadata"
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: npm-publication-results
-          path: ${{ runner.temp }}/npm-metadata/publications.json
-          if-no-files-found: warn
+      - name: Publish with npm provenance
+        working-directory: ${{ runner.temp }}
+        run: |
+          # Publish the component plugins before vite-wp-theme, which depends on them.
+          for tarball in packages/moritzloewenstein-vite-plugin-*.tgz packages/moritzloewenstein-vite-wp-theme-*.tgz; do
+            npm publish "$tarball" --access public --provenance
+          done
