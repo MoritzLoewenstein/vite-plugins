@@ -36,6 +36,6 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           # Publish the component plugins before vite-wp-theme, which depends on them.
-          for tarball in packages/moritzloewenstein-vite-plugin-*.tgz packages/moritzloewenstein-vite-wp-theme-*.tgz; do
+          for tarball in ./packages/moritzloewenstein-vite-plugin-*.tgz ./packages/moritzloewenstein-vite-wp-theme-*.tgz; do
             npm publish "$tarball" --access public --provenance
           done
