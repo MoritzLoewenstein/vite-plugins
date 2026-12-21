@@ -60,8 +60,8 @@ importers:
         specifier: ^15.0.5
         version: 15.0.5
       minimatch:
-        specifier: ^11.0.12
-        version: 11.0.12
+        specifier: ^11.0.13
+        version: 11.0.13
     devDependencies:
       '@biomejs/biome':
         specifier: 'catalog:'
@@ -910,10 +910,6 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.12:
-    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
-    engines: {node: 20 || >=22}
-
   minimatch@11.0.13:
     resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
@@ -1702,11 +1698,6 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.2
-
-  minimatch@11.0.12:
-    dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2
 
   minimatch@11.0.13:
